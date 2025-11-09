@@ -1,0 +1,58 @@
+// prisma/schema.prisma
+generator client {
+  provider      = "prisma-client-js"
+  // Docker内でのOpenSSL検出を安定化（bookworm系は 3.0 系）
+  binaryTargets = ["debian-openssl-3.0.x", "native"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TxType {
+  DEPOSIT
+  WITHDRAWAL
+}
+
+enum TxStatus {
+  PENDING
+  EXECUTED
+  CANCELED
+}
+
+enum TxSource {
+  LIKE
+  ANGER
+}
+
+enum EmotionType {
+  LIKE
+  ANGER
+}
+
+model Transaction {
+  id          BigInt   @id @default(autoincrement())
+  type        TxType
+  status      TxStatus
+  amount      Int
+  source      TxSource
+  reason      String?
+  createdAt   DateTime @default(now())
+  executedAt  DateTime?
+}
+
+model EmotionLog {
+  id        BigInt   @id @default(autoincrement())
+  kind      EmotionType
+  level     Int
+  note      String?
+  createdAt DateTime @default(now())
+}
+
+model Rule {
+  id               BigInt @id @default(autoincrement())
+  likeUnit         Int    @default(100)
+  angerUnit        Int    @default(100)
+  pendingThreshold Int    @default(300)
+}

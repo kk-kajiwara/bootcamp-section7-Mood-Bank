@@ -1,0 +1,77 @@
+# =========================
+# Node / Package managers
+# =========================
+**/node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =========================
+# Next.js / TypeScript builds
+# =========================
+**/.next/
+**/out/
+**/dist/
+**/.turbo/
+**/build/
+**/.tsbuildinfo
+
+# =========================
+# Tests / Coverage / E2E
+# =========================
+**/coverage/
+**/playwright-report/
+**/test-results/
+**/.playwright-cache/
+
+# =========================
+# Logs
+# =========================
+**/logs/
+**/*.log
+**/*.log.*
+
+# =========================
+# Env files
+# （サンプルだけ残す）
+# =========================
+**/.env
+**/.env.*
+!**/.env.example        # 例：backend/.env.example / frontend/.env.example は追跡
+
+# プロジェクト直下に置くことがある個別指定（保険）
+.env
+.env.*
+!.env.example
+
+# =========================
+# Prisma
+# =========================
+# 生成クライアントは node_modules 配下に入るので node_modules で除外済み
+# ローカルDBやジャーナルだけ除外（migrations はコミット推奨）
+**/prisma/*.db
+**/prisma/*.db-journal
+**/prisma/*-journal
+**/prisma/*shadow*.db
+# Prisma の一時生成物（稀）
+**/.prisma/
+
+# =========================
+# OS / Editors
+# =========================
+.DS_Store
+Thumbs.db
+*.swp
+**/.idea/
+**/.vscode/
+*.code-workspace
+
+# =========================
+# Keys / Certificates
+# =========================
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+*.p12
+*.keystore
